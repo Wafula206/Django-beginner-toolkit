@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Greeting Toolkit</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 2em;
+        }
+        input {
+            width: 70%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #5a67d8;
+        }
+        .stats {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Django Beginner's Toolkit</h1>
+        <p class="emoji">Welcome to your AI-powered learning journey!</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Enter your name" required>
+            <button type="submit">Greet Me! 🚀</button>
+        </form>
+        
+        <div class="stats">
+            <h3>📊 Toolkit Statistics</h3>
+            <p>Total greetings stored: <strong>{{ total_greetings }}</strong></p>
+            <p>Latest visitor: <strong>{{ latest_visitor|default:"None yet" }}</strong></p>
+        </div>
+        
+        <hr>
+        <p>
+            <a href="/admin/">🔧 Admin Panel</a> | 
+            <a href="/all-greetings/">📋 View All Greetings</a>
+        </p>
+        <p><small>✨ Powered by Django + GenAI</small></p>
+    </div>
+</body>
+</html>
